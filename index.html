@@ -1,0 +1,1631 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>未来渠道经理三块工作台 Demo</title>
+    <style>
+:root {
+  --bg: #edf2f6;
+  --surface: #ffffff;
+  --surface-soft: #f7f9fc;
+  --text: #172231;
+  --muted: #667386;
+  --border: #d7e0ea;
+  --blue: #1f5f9f;
+  --blue-soft: #eaf3ff;
+  --teal: #15796f;
+  --teal-soft: #e8f6f3;
+  --gold: #916800;
+  --gold-soft: #fff6dc;
+  --red: #ad4b4b;
+  --red-soft: #fff0ed;
+  --purple: #6656a6;
+  --purple-soft: #f3f0ff;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  color: var(--text);
+  background: var(--bg);
+  font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+  letter-spacing: 0;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+.app-shell {
+  display: grid;
+  grid-template-columns: 318px minmax(0, 1fr);
+  min-height: 100vh;
+}
+
+.sidebar {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  padding: 24px 20px;
+  border-right: 1px solid var(--border);
+  background: #f9fbfd;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 64px;
+}
+
+.brand-mark {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 8px;
+  color: #ffffff;
+  background: var(--blue);
+  font-weight: 800;
+  font-size: 15px;
+}
+
+.brand h1 {
+  margin: 0;
+  font-size: 20px;
+  line-height: 1.2;
+}
+
+.brand p {
+  margin: 4px 0 0;
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.module-nav {
+  display: grid;
+  gap: 10px;
+}
+
+.nav-item {
+  display: grid;
+  grid-template-columns: 36px minmax(0, 1fr);
+  gap: 10px;
+  align-items: center;
+  width: 100%;
+  min-height: 76px;
+  padding: 12px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  color: var(--text);
+  background: #ffffff;
+  text-align: left;
+}
+
+.nav-item.is-active {
+  border-color: #97bbe3;
+  background: var(--blue-soft);
+}
+
+.nav-icon {
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 8px;
+  color: var(--blue);
+  background: #ffffff;
+  font-size: 14px;
+  font-weight: 800;
+}
+
+.nav-item strong {
+  display: block;
+  font-size: 14px;
+}
+
+.nav-item em {
+  display: block;
+  margin-top: 5px;
+  color: var(--muted);
+  font-size: 12px;
+  font-style: normal;
+}
+
+.side-summary,
+.panel,
+.metric {
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--surface);
+}
+
+.side-summary {
+  padding: 14px;
+}
+
+.section-title {
+  margin-bottom: 10px;
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.formula {
+  padding: 12px;
+  border-radius: 8px;
+  background: var(--surface-soft);
+}
+
+.formula strong,
+.formula span {
+  display: block;
+}
+
+.formula strong {
+  margin-bottom: 4px;
+  color: var(--blue);
+  font-size: 15px;
+}
+
+.formula span {
+  color: var(--text);
+  font-size: 13px;
+  line-height: 1.4;
+}
+
+.side-summary p {
+  margin: 10px 0 0;
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+.workspace {
+  min-width: 0;
+  padding: 24px;
+}
+
+.topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+  min-height: 94px;
+  margin-bottom: 16px;
+}
+
+.eyebrow {
+  margin: 0 0 4px;
+  color: var(--gold);
+  font-size: 12px;
+  font-weight: 800;
+}
+
+.topbar h2 {
+  margin: 0;
+  font-size: 26px;
+  line-height: 1.18;
+}
+
+.topbar p:last-child {
+  max-width: 760px;
+  margin: 8px 0 0;
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.45;
+}
+
+.top-actions {
+  display: flex;
+  gap: 10px;
+  flex: 0 0 auto;
+}
+
+.icon-button,
+.primary-button {
+  height: 40px;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  background: #ffffff;
+  color: var(--text);
+}
+
+.icon-button {
+  width: 42px;
+  font-size: 20px;
+}
+
+.primary-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 0 16px;
+  border-color: var(--blue);
+  color: #ffffff;
+  background: var(--blue);
+  font-weight: 700;
+}
+
+.metrics {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+  margin-bottom: 18px;
+}
+
+.metric {
+  min-height: 96px;
+  padding: 16px;
+}
+
+.metric span,
+.metric em {
+  color: var(--muted);
+  font-size: 12px;
+  font-style: normal;
+}
+
+.metric strong {
+  display: block;
+  margin: 8px 0 3px;
+  font-size: 30px;
+  line-height: 1;
+}
+
+.view {
+  display: none;
+}
+
+.view.is-active {
+  display: block;
+}
+
+.two-column,
+.brain-layout,
+.market-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(340px, 0.85fr);
+  gap: 18px;
+  align-items: start;
+}
+
+.panel {
+  min-width: 0;
+  padding: 18px;
+}
+
+.panel-heading {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 14px;
+}
+
+.panel-heading.compact {
+  display: block;
+}
+
+.panel-heading h3 {
+  margin: 0;
+  font-size: 18px;
+  line-height: 1.2;
+}
+
+.panel-heading p {
+  margin: 6px 0 0;
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.45;
+}
+
+.form-grid,
+.project-row {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  margin-bottom: 14px;
+}
+
+.field {
+  display: block;
+}
+
+.field.wide {
+  grid-column: 1 / -1;
+}
+
+.field span {
+  display: block;
+  margin-bottom: 6px;
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 700;
+}
+
+input,
+select,
+textarea {
+  width: 100%;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  color: var(--text);
+  background: #ffffff;
+  outline: none;
+}
+
+input,
+select {
+  height: 38px;
+  padding: 0 10px;
+}
+
+textarea {
+  min-height: 98px;
+  padding: 10px;
+  resize: vertical;
+  line-height: 1.5;
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+  border-color: #7aa9da;
+  box-shadow: 0 0 0 3px rgba(31, 95, 159, 0.14);
+}
+
+.criteria-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.criteria-card,
+.evidence-card,
+.skill-card,
+.agency-card,
+.rec-card,
+.queue-card {
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: #ffffff;
+}
+
+.criteria-card {
+  min-height: 132px;
+  padding: 14px;
+}
+
+.criteria-head {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 8px;
+}
+
+.criteria-head strong {
+  font-size: 15px;
+}
+
+.status-pill,
+.score-pill,
+.tag {
+  display: inline-flex;
+  align-items: center;
+  height: 24px;
+  padding: 0 8px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.status-pill.done {
+  color: var(--teal);
+  background: var(--teal-soft);
+}
+
+.status-pill.pending {
+  color: var(--gold);
+  background: var(--gold-soft);
+}
+
+.criteria-card p,
+.evidence-card p,
+.skill-card p,
+.agency-note {
+  margin: 0;
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.45;
+}
+
+.evidence-list {
+  display: grid;
+  gap: 10px;
+}
+
+.evidence-card {
+  display: grid;
+  grid-template-columns: 36px minmax(0, 1fr) auto;
+  gap: 10px;
+  align-items: center;
+  padding: 12px;
+}
+
+.evidence-icon {
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 8px;
+  color: var(--blue);
+  background: var(--blue-soft);
+  font-weight: 800;
+}
+
+.evidence-card strong {
+  display: block;
+  font-size: 14px;
+}
+
+.assessment-box,
+.demo-output,
+.action-plan,
+.upload-zone {
+  margin-top: 14px;
+  padding: 14px;
+  border: 1px solid #ead395;
+  border-radius: 8px;
+  background: var(--gold-soft);
+}
+
+.assessment-box h4,
+.action-plan h4 {
+  margin: 0 0 8px;
+  color: var(--gold);
+  font-size: 15px;
+}
+
+.assessment-box p,
+.demo-output p,
+.action-plan ol {
+  margin: 0;
+  color: var(--text);
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.skill-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.skill-card {
+  min-height: 156px;
+  padding: 14px;
+  text-align: left;
+}
+
+.skill-card.is-selected {
+  border-color: #7aa9da;
+  box-shadow: 0 0 0 3px rgba(31, 95, 159, 0.12);
+}
+
+.skill-card h4 {
+  margin: 0 0 8px;
+  font-size: 16px;
+}
+
+.skill-meta,
+.agency-meta,
+.score-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.skill-meta {
+  margin-top: 12px;
+}
+
+.tag {
+  color: var(--muted);
+  background: var(--surface-soft);
+}
+
+.tag.hot {
+  color: var(--gold);
+  background: var(--gold-soft);
+}
+
+.tag.ai {
+  color: var(--purple);
+  background: var(--purple-soft);
+}
+
+.demo-output {
+  border-color: #c7d7ec;
+  background: var(--blue-soft);
+}
+
+.demo-output ul {
+  margin: 8px 0 0;
+  padding-left: 18px;
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.segmented {
+  display: inline-flex;
+  overflow: hidden;
+  height: 36px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: #ffffff;
+}
+
+.segmented button {
+  min-width: 58px;
+  padding: 0 10px;
+  border: 0;
+  border-right: 1px solid var(--border);
+  color: var(--muted);
+  background: transparent;
+  font-size: 13px;
+}
+
+.segmented button:last-child {
+  border-right: 0;
+}
+
+.segmented button.is-active {
+  color: #ffffff;
+  background: var(--teal);
+  font-weight: 700;
+}
+
+.score-legend {
+  margin-bottom: 12px;
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.score-legend span {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+}
+
+.dot.human {
+  background: var(--gold);
+}
+
+.dot.ai {
+  background: var(--purple);
+}
+
+.dot.spend {
+  background: var(--teal);
+}
+
+.dot.risk {
+  background: var(--red);
+}
+
+.agency-list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.agency-card {
+  min-height: 244px;
+  padding: 14px;
+}
+
+.agency-card.is-selected {
+  border-color: #7aa9da;
+  box-shadow: 0 0 0 3px rgba(31, 95, 159, 0.12);
+}
+
+.agency-head {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+
+.agency-head h4 {
+  margin: 0;
+  font-size: 16px;
+}
+
+.score-pill {
+  color: var(--blue);
+  background: var(--blue-soft);
+}
+
+.agency-meta {
+  min-height: 28px;
+  margin-bottom: 12px;
+}
+
+.score-stack {
+  display: grid;
+  gap: 7px;
+  margin: 12px 0;
+}
+
+.score-row {
+  display: grid;
+  grid-template-columns: 72px minmax(0, 1fr) 36px;
+  gap: 8px;
+  align-items: center;
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.bar {
+  height: 7px;
+  overflow: hidden;
+  border-radius: 999px;
+  background: #e5ebf2;
+}
+
+.bar span {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: var(--teal);
+}
+
+.bar.human span {
+  background: var(--gold);
+}
+
+.bar.ai span {
+  background: var(--purple);
+}
+
+.bar.risk span {
+  background: var(--red);
+}
+
+.recommendation {
+  display: grid;
+  gap: 12px;
+  margin-top: 14px;
+}
+
+.rec-card {
+  padding: 14px;
+  background: var(--surface-soft);
+}
+
+.rec-top {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 8px;
+}
+
+.rec-top strong {
+  font-size: 16px;
+}
+
+.rec-top span {
+  color: var(--teal);
+  font-weight: 800;
+}
+
+.rec-card p {
+  margin: 0 0 8px;
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.rec-card ul,
+.action-plan ol {
+  margin: 0;
+  padding-left: 18px;
+  color: var(--text);
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.submit-layout .panel {
+  min-height: 420px;
+}
+
+.upload-zone {
+  border-style: dashed;
+  background: var(--surface-soft);
+}
+
+.upload-zone strong,
+.upload-zone span {
+  display: block;
+}
+
+.upload-zone span {
+  margin-top: 6px;
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.submit-button {
+  margin-top: 14px;
+}
+
+.impact-list {
+  display: grid;
+  gap: 10px;
+}
+
+.impact-list div {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 44px;
+  gap: 8px;
+  padding: 12px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: #ffffff;
+}
+
+.impact-list strong {
+  font-size: 14px;
+}
+
+.impact-list span {
+  color: var(--teal);
+  font-size: 20px;
+  font-weight: 800;
+  text-align: right;
+}
+
+.impact-list em {
+  grid-column: 1 / -1;
+  color: var(--muted);
+  font-size: 12px;
+  font-style: normal;
+}
+
+.review-queue {
+  display: grid;
+  gap: 10px;
+  margin-top: 14px;
+}
+
+.queue-card {
+  padding: 12px;
+}
+
+.queue-card strong {
+  display: block;
+  margin-bottom: 6px;
+  font-size: 14px;
+}
+
+.queue-card p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.45;
+}
+
+@media (max-width: 1120px) {
+  .app-shell {
+    grid-template-columns: 1fr;
+  }
+
+  .sidebar {
+    border-right: 0;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .module-nav {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+
+  .two-column,
+  .brain-layout,
+  .market-layout {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 760px) {
+  .workspace,
+  .sidebar {
+    padding: 16px;
+  }
+
+  .module-nav,
+  .metrics,
+  .criteria-grid,
+  .skill-grid,
+  .agency-list,
+  .form-grid,
+  .project-row {
+    grid-template-columns: 1fr;
+  }
+
+  .topbar,
+  .panel-heading {
+    display: block;
+  }
+
+  .top-actions,
+  .segmented {
+    margin-top: 12px;
+    width: 100%;
+  }
+
+  .primary-button {
+    flex: 1;
+  }
+
+  .segmented button {
+    flex: 1;
+  }
+}
+
+</style>
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="sidebar">
+        <div class="brand">
+          <div class="brand-mark">CM</div>
+          <div>
+            <h1>未来渠道经理</h1>
+            <p>经验存储 · 智能大脑 · 资源捕手</p>
+          </div>
+        </div>
+
+        <nav class="module-nav" aria-label="功能模块">
+          <button class="nav-item is-active" data-view="experience">
+            <span class="nav-icon">录</span>
+            <span>
+              <strong>经验存储</strong>
+              <em>代理引入前期输入</em>
+            </span>
+          </button>
+          <button class="nav-item" data-view="brain">
+            <span class="nav-icon">智</span>
+            <span>
+              <strong>智能大脑</strong>
+              <em>AI Skills集合页</em>
+            </span>
+          </button>
+          <button class="nav-item" data-view="market">
+            <span class="nav-icon">寻</span>
+            <span>
+              <strong>资源捕手</strong>
+              <em>代理能力市场</em>
+            </span>
+          </button>
+          <button class="nav-item" data-view="submit">
+            <span class="nav-icon">交</span>
+            <span>
+              <strong>代理自提交</strong>
+              <em>补材料提升评级</em>
+            </span>
+          </button>
+        </nav>
+
+        <section class="side-summary" aria-label="当前画像">
+          <div class="section-title">角色公式</div>
+          <div class="formula">
+            <strong>渠道经理</strong>
+            <span>= 经验输入 + AI调度 + 资源配置</span>
+          </div>
+          <p>人负责判断、信任、取舍和责任；AI负责记录、诊断、匹配和初稿。</p>
+        </section>
+      </aside>
+
+      <main class="workspace">
+        <header class="topbar">
+          <div>
+            <p class="eyebrow">AI环境下的K1电商渠道工作Demo</p>
+            <h2 id="viewTitle">经验存储：代理引入前期输入台</h2>
+            <p id="viewSubtitle">把“什么样的代理值得引入”变成可沉淀、可检索、可进入市场评分的经验资产。</p>
+          </div>
+          <div class="top-actions">
+            <button id="resetBtn" class="icon-button" title="重置当前模块" aria-label="重置当前模块">↻</button>
+            <button id="primaryAction" class="primary-button"><span>✓</span>生成评估结论</button>
+          </div>
+        </header>
+
+        <section class="metrics" aria-label="工作台指标">
+          <div class="metric">
+            <span id="metricOneLabel">入池可信度</span>
+            <strong id="metricOne">82</strong>
+            <em id="metricOneText">人工经验评分</em>
+          </div>
+          <div class="metric">
+            <span id="metricTwoLabel">已补佐证</span>
+            <strong id="metricTwo">4</strong>
+            <em id="metricTwoText">证明材料</em>
+          </div>
+          <div class="metric">
+            <span id="metricThreeLabel">可调用标签</span>
+            <strong id="metricThree">11</strong>
+            <em id="metricThreeText">进入市场画像</em>
+          </div>
+          <div class="metric">
+            <span id="metricFourLabel">人工待判断</span>
+            <strong id="metricFour">3</strong>
+            <em id="metricFourText">关系/风控/投入</em>
+          </div>
+        </section>
+
+        <section id="experienceView" class="view is-active" aria-label="经验存储模块">
+          <section class="two-column">
+            <div class="panel">
+              <div class="panel-heading">
+                <div>
+                  <h3>代理引入评估卡</h3>
+                  <p>渠道经理把前期判断、佐证材料和主观经验先录入，后续自动成为代理能力市场标签。</p>
+                </div>
+              </div>
+
+              <div class="form-grid">
+                <label class="field">
+                  <span>代理名称</span>
+                  <input id="agencyNameInput" value="星耀增长" />
+                </label>
+                <label class="field">
+                  <span>主攻行业</span>
+                  <select id="intakeIndustry">
+                    <option>美护</option>
+                    <option>食品饮料</option>
+                    <option>图书教育</option>
+                    <option>服饰</option>
+                  </select>
+                </label>
+                <label class="field">
+                  <span>初始判断</span>
+                  <select id="intakeDecision">
+                    <option>建议进入试运营池</option>
+                    <option>只做专项资源储备</option>
+                    <option>暂缓引入，补齐材料</option>
+                  </select>
+                </label>
+                <label class="field">
+                  <span>人工经验标签</span>
+                  <input id="intakeTags" value="千川成熟团队、美妆案例、直播间投放、老板可谈" />
+                </label>
+              </div>
+
+              <div class="criteria-grid" id="criteriaGrid"></div>
+            </div>
+
+            <aside class="panel">
+              <div class="panel-heading compact">
+                <div>
+                  <h3>佐证材料</h3>
+                  <p>这些材料不是简单附件，而是后续市场评分的来源。</p>
+                </div>
+              </div>
+              <div id="evidenceList" class="evidence-list"></div>
+              <div class="assessment-box">
+                <h4>经验沉淀输出</h4>
+                <p id="experienceOutput">该代理具备美妆直播投放经验，已有千川3星证明和美妆服务案例，可进入“美护直播/素材投放”候选池，但需要补充近90天腾讯广告消耗证明和服务团队稳定性材料。</p>
+              </div>
+            </aside>
+          </section>
+        </section>
+
+        <section id="brainView" class="view" aria-label="智能大脑模块">
+          <section class="brain-layout">
+            <div class="panel">
+              <div class="panel-heading">
+                <div>
+                  <h3>AI Skills集合页</h3>
+                  <p>这里承接AI可以替代或半替代的渠道经理工作：诊断、选品、找人、白名单和方案初稿。</p>
+                </div>
+              </div>
+              <div id="skillGrid" class="skill-grid"></div>
+            </div>
+
+            <aside class="panel">
+              <div class="panel-heading compact">
+                <div>
+                  <h3 id="skillTitle">账户诊断Skill</h3>
+                  <p id="skillDesc">自动拆解代理/客户/链路消耗，输出红黄绿预警和修复动作。</p>
+                </div>
+              </div>
+              <div class="demo-output" id="skillOutput"></div>
+            </aside>
+          </section>
+        </section>
+
+        <section id="marketView" class="view" aria-label="资源捕手模块">
+          <section class="market-layout">
+            <div class="panel">
+              <div class="panel-heading">
+                <div>
+                  <h3>代理能力市场</h3>
+                  <p>代理标签来自经验存储，评分同时结合AI工具结果、实时消耗、行业机会和风险校正。</p>
+                </div>
+                <div class="segmented" role="tablist" aria-label="排序方式">
+                  <button class="is-active" data-sort="fit">适配</button>
+                  <button data-sort="spend">消耗</button>
+                  <button data-sort="human">经验</button>
+                  <button data-sort="risk">风险</button>
+                </div>
+              </div>
+
+              <div class="project-row">
+                <label class="field">
+                  <span>当前项目</span>
+                  <select id="projectSelect">
+                    <option value="food">食品K800小店/直播冲门槛</option>
+                    <option value="book">图书达人内容共创 x ADQ放大</option>
+                    <option value="beauty">美妆直播掉量修复</option>
+                  </select>
+                </label>
+                <label class="field">
+                  <span>能力关键词</span>
+                  <input id="marketKeyword" type="search" placeholder="如 千川、美妆、直播、小店" />
+                </label>
+              </div>
+
+              <div class="score-legend">
+                <span><b class="dot human"></b>经验存储</span>
+                <span><b class="dot ai"></b>智能大脑</span>
+                <span><b class="dot spend"></b>实时消耗</span>
+                <span><b class="dot risk"></b>风险校正</span>
+              </div>
+
+              <div id="marketList" class="agency-list"></div>
+            </div>
+
+            <aside class="panel">
+              <div class="panel-heading compact">
+                <div>
+                  <h3>资源捕手推荐</h3>
+                  <p id="marketSummary">当前项目需要小店/直播放量、食品经验和短期可投入资源。</p>
+                </div>
+              </div>
+              <div id="marketRecommendation" class="recommendation"></div>
+              <div class="action-plan">
+                <h4>渠道经理人工判断点</h4>
+                <ol id="marketActions"></ol>
+              </div>
+            </aside>
+          </section>
+        </section>
+
+        <section id="submitView" class="view" aria-label="代理自提交模块">
+          <section class="two-column submit-layout">
+            <div class="panel">
+              <div class="panel-heading">
+                <div>
+                  <h3>代理自提交入口</h3>
+                  <p>代理自己补充证明材料和经营数据，进入待审核队列，审核后影响经验标签和市场评分。</p>
+                </div>
+              </div>
+
+              <div class="form-grid">
+                <label class="field">
+                  <span>代理名称</span>
+                  <input value="星耀增长" />
+                </label>
+                <label class="field">
+                  <span>提交类型</span>
+                  <select>
+                    <option>新增能力证明</option>
+                    <option>更新消耗数据</option>
+                    <option>补充客户案例</option>
+                    <option>申请专项项目承接</option>
+                  </select>
+                </label>
+                <label class="field wide">
+                  <span>材料说明</span>
+                  <textarea>补充千川3星认证截图、近90天美妆直播服务案例，以及腾讯广告小店直播测试消耗明细。</textarea>
+                </label>
+              </div>
+
+              <div class="upload-zone">
+                <strong>待上传材料</strong>
+                <span>千川3星证明.png · 美妆服务案例.pdf · 近90天消耗表.xlsx</span>
+              </div>
+
+              <button id="submitProofBtn" class="primary-button submit-button"><span>✓</span>提交进入待审核</button>
+            </div>
+
+            <aside class="panel">
+              <div class="panel-heading compact">
+                <div>
+                  <h3>评分影响预估</h3>
+                  <p>代理提交不直接生效，需要渠道经理或规则审核。</p>
+                </div>
+              </div>
+              <div class="impact-list">
+                <div><strong>经验存储</strong><span>+8</span><em>新增千川与美妆案例佐证</em></div>
+                <div><strong>实时消耗</strong><span>+5</span><em>补充近90天消耗明细</em></div>
+                <div><strong>风险校正</strong><span>-3</span><em>服务团队与客户归属仍待确认</em></div>
+              </div>
+              <div id="reviewQueue" class="review-queue"></div>
+            </aside>
+          </section>
+        </section>
+      </main>
+    </div>
+
+    <script>
+const viewMeta = {
+  experience: {
+    title: "经验存储：代理引入前期输入台",
+    subtitle: "把“什么样的代理值得引入”变成可沉淀、可检索、可进入市场评分的经验资产。",
+    action: "生成评估结论",
+    metrics: ["入池可信度", "82", "人工经验评分", "已补佐证", "4", "证明材料", "可调用标签", "11", "进入市场画像", "人工待判断", "3", "关系/风控/投入"]
+  },
+  brain: {
+    title: "智能大脑：AI Skills与工具集合页",
+    subtitle: "把AI可以替代或半替代的渠道经理工作集中管理，形成诊断、找人、白名单和方案输出能力。",
+    action: "运行当前Skill",
+    metrics: ["已接入Skill", "4", "可调用工具", "自动化环节", "13", "替代节点", "日均节省", "2.8h", "示意估算", "需人工复核", "5", "策略判断"]
+  },
+  market: {
+    title: "资源捕手：代理能力市场",
+    subtitle: "基于经验存储和智能大脑沉淀的标签，再结合实时消耗和行业机会，为项目筛选合适代理。",
+    action: "生成匹配方案",
+    metrics: ["候选代理", "7", "能力标签入池", "实时消耗信号", "24", "行业/链路指标", "平均适配度", "84", "综合打分", "待人工判断", "4", "关系/预算/风险"]
+  },
+  submit: {
+    title: "代理自提交：补材料提升评级",
+    subtitle: "代理可以自行提交能力证明、案例和经营数据，进入审核队列后影响经验标签和市场评分。",
+    action: "提交进入审核",
+    metrics: ["待审核材料", "6", "代理主动提交", "可加分项", "3", "证明/案例/消耗", "预计提分", "+10", "审核后生效", "需补充", "2", "团队/归属"]
+  }
+};
+
+const criteria = [
+  { title: "基础资质", status: "done", desc: "主体合规、协议状态、团队稳定、服务边界清晰。" },
+  { title: "平台能力证明", status: "done", desc: "例如千川3星证明、其他媒体投放认证、直播投放能力证明。" },
+  { title: "垂类服务案例", status: "done", desc: "美妆/食品/图书等行业客户案例，需有目标、动作、结果。" },
+  { title: "腾讯链路迁移潜力", status: "pending", desc: "是否能从竞媒经验迁移到ADQ、小店、直播、直购等链路。" },
+  { title: "负责人可投入程度", status: "pending", desc: "老板或业务负责人是否愿意投入人力、预算和试点客户。" },
+  { title: "风控与客户归属", status: "pending", desc: "是否存在客户冲突、灰产风险、违规承诺或履约隐患。" }
+];
+
+const evidences = [
+  { icon: "星", title: "千川3星证明", desc: "证明其在竞媒电商投放上已有稳定方法论。", score: "+12" },
+  { icon: "妆", title: "美妆服务案例", desc: "包含客户背景、链路动作、素材策略和投放结果。", score: "+15" },
+  { icon: "播", title: "直播团队配置", desc: "投手、素材、直播运营、客户成功角色齐备。", score: "+8" },
+  { icon: "数", title: "近90天消耗材料", desc: "仍待补齐腾讯广告侧分行业/链路消耗证明。", score: "待补" }
+];
+
+const skills = [
+  {
+    id: "diagnosis",
+    title: "账户诊断Skill",
+    desc: "拆解代理/客户/链路消耗，输出红黄绿预警和修复动作。",
+    tags: ["周度预警", "AData口径", "掉量归因"],
+    output: ["深圳新广本周食品直播增长，但美妆直播局部掉量。", "P0客户需确认直播排期、素材审核、预算变化。", "可直接生成给代理的三项反馈话术：原因、动作、恢复时间。"]
+  },
+  {
+    id: "selection",
+    title: "分行业选品Skill",
+    desc: "按行业、类目、链路和平台活动，给出客户货盘与投放切入建议。",
+    tags: ["食品", "图书", "小店"],
+    output: ["食品客户优先看复购、客单、履约和直播货盘稳定性。", "图书客户优先看新书发布、达人内容、佣金和库存。", "输出客户切入点、可投链路和服务商能力要求。"]
+  },
+  {
+    id: "contact",
+    title: "直客找人与白名单Skill",
+    desc: "从客户池、行业名单、代理覆盖和历史联系人中找推进对象，并自动生成白名单申请草稿。",
+    tags: ["找人", "白名单", "行业协同"],
+    output: ["为K800客户生成行业/渠道/代理三方联系人清单。", "识别是否已有小店/直播基础和当前承接代理。", "生成白名单申请理由、客户价值和预期消耗。"]
+  },
+  {
+    id: "proposal",
+    title: "一键推广方案Skill",
+    desc: "把客户问题、政策目标、代理能力和案例经验组合成推广方案初稿。",
+    tags: ["方案初稿", "政策测算", "话术"],
+    output: ["输出项目背景、目标、链路策略、代理分工和节奏表。", "自动带入K800 4.5万门槛或S2节点激励测算。", "生成面向客户、代理、内部行业同学的三套话术。"]
+  }
+];
+
+const projects = {
+  food: {
+    summary: "食品K800项目需要小店/直播放量、食品经验、短期可投入资源，以及冲4.5万有效新客门槛的执行力。",
+    weights: { human: 22, ai: 18, spend: 26, industry: 24, risk: -10 },
+    actions: ["确认客户当前小店/直播消耗缺口和预计达标时间。", "约排名前二代理输出3天试投计划和客户侧配合项。", "人工判断代理是否真能投入投手与素材资源。", "一周后复盘达标结果，并写入经验存储。"]
+  },
+  book: {
+    summary: "图书项目需要内容资源、达人/素材能力、ADQ放大经验，以及客户图书/佣金/授权的闭环能力。",
+    weights: { human: 24, ai: 26, spend: 14, industry: 24, risk: -12 },
+    actions: ["确认客户图书、佣金、素材授权和ROI目标。", "匹配内容/达人能力强的代理先做小预算测试。", "人工判断内容版权、达人结算和代理服务边界。", "沉淀图书达人内容共创 x ADQ放大案例。"]
+  },
+  beauty: {
+    summary: "美妆掉量修复需要直播诊断、素材效率判断、竞媒经验迁移和高频复盘能力。",
+    weights: { human: 20, ai: 26, spend: 24, industry: 18, risk: -12 },
+    actions: ["用账户诊断Skill拆解掉量来自客户、链路、素材还是排期。", "匹配具备美妆直播和素材诊断能力的代理。", "人工判断客户预算是否转移，以及原代理是否仍可控。", "输出红黄绿客户清单和恢复动作。"]
+  }
+};
+
+const agencies = [
+  {
+    id: "xingyao",
+    name: "星耀增长",
+    industry: "美护",
+    available: true,
+    tags: ["千川3星", "美妆案例", "直播投放", "素材团队"],
+    human: 86,
+    ai: 78,
+    spend: 72,
+    industryFit: { food: 52, book: 45, beauty: 94 },
+    risk: 28,
+    note: "前期经验输入较完整，适合美妆直播掉量修复；仍需补腾讯广告近90天消耗证明。"
+  },
+  {
+    id: "zhuoer",
+    name: "深圳新广/卓尔",
+    industry: "食品饮料",
+    available: true,
+    tags: ["食品直播", "小店放量", "周度预警", "客户池大"],
+    human: 82,
+    ai: 88,
+    spend: 92,
+    industryFit: { food: 95, book: 48, beauty: 72 },
+    risk: 32,
+    note: "食品和小店/直播消耗基础强，适合食品K800冲门槛和周度经营预警。"
+  },
+  {
+    id: "weimeng",
+    name: "微盟营销",
+    industry: "图书教育",
+    available: true,
+    tags: ["ADQ放大", "素材二创", "图书案例", "小店经营"],
+    human: 88,
+    ai: 90,
+    spend: 76,
+    industryFit: { food: 64, book: 96, beauty: 62 },
+    risk: 22,
+    note: "适合图书内容测试后的混剪放大，也能承接小店经营链路。"
+  },
+  {
+    id: "yixin",
+    name: "上海亦芯",
+    industry: "图书教育",
+    available: true,
+    tags: ["新书发布", "全域运营", "活动策划", "代播代投"],
+    human: 84,
+    ai: 80,
+    spend: 68,
+    industryFit: { food: 48, book: 92, beauty: 55 },
+    risk: 24,
+    note: "适合国有出版社、新书发布大场和视频号全域运营标杆。"
+  },
+  {
+    id: "union",
+    name: "联合互赢",
+    industry: "美护",
+    available: true,
+    tags: ["直播诊断", "客户分层", "小店链路", "美护经验"],
+    human: 76,
+    ai: 92,
+    spend: 82,
+    industryFit: { food: 70, book: 58, beauty: 88 },
+    risk: 26,
+    note: "适合做直播链路预警、客户可控性判断和红黄绿客户管理。"
+  },
+  {
+    id: "xiaoniu",
+    name: "小牛",
+    industry: "食品饮料",
+    available: true,
+    tags: ["开店启动", "小店首耗", "中盘客户", "区域资源"],
+    human: 72,
+    ai: 70,
+    spend: 74,
+    industryFit: { food: 86, book: 58, beauty: 48 },
+    risk: 18,
+    note: "适合食品中盘客户从0到1启动，以及小店首耗和轻量陪跑。"
+  },
+  {
+    id: "baodun",
+    name: "宝盾",
+    industry: "图书教育",
+    available: false,
+    tags: ["达人撮合", "图书分销", "内容测试", "资源排期紧"],
+    human: 80,
+    ai: 78,
+    spend: 62,
+    industryFit: { food: 42, book: 86, beauty: 52 },
+    risk: 42,
+    note: "适合图书达人合作，但当前资源排期紧，需要备选代理共同承接。"
+  }
+];
+
+let currentView = "experience";
+let selectedSkill = "diagnosis";
+let currentSort = "fit";
+let selectedAgency = "zhuoer";
+
+const views = {
+  experience: document.querySelector("#experienceView"),
+  brain: document.querySelector("#brainView"),
+  market: document.querySelector("#marketView"),
+  submit: document.querySelector("#submitView")
+};
+
+function setText(id, text) {
+  document.querySelector(id).textContent = text;
+}
+
+function applyViewMeta(view) {
+  const meta = viewMeta[view];
+  setText("#viewTitle", meta.title);
+  setText("#viewSubtitle", meta.subtitle);
+  document.querySelector("#primaryAction").lastChild.textContent = meta.action;
+  const m = meta.metrics;
+  setText("#metricOneLabel", m[0]);
+  setText("#metricOne", m[1]);
+  setText("#metricOneText", m[2]);
+  setText("#metricTwoLabel", m[3]);
+  setText("#metricTwo", m[4]);
+  setText("#metricTwoText", m[5]);
+  setText("#metricThreeLabel", m[6]);
+  setText("#metricThree", m[7]);
+  setText("#metricThreeText", m[8]);
+  setText("#metricFourLabel", m[9]);
+  setText("#metricFour", m[10]);
+  setText("#metricFourText", m[11]);
+}
+
+function renderCriteria() {
+  document.querySelector("#criteriaGrid").innerHTML = criteria.map((item) => `
+    <article class="criteria-card">
+      <div class="criteria-head">
+        <strong>${item.title}</strong>
+        <span class="status-pill ${item.status}">${item.status === "done" ? "已确认" : "待判断"}</span>
+      </div>
+      <p>${item.desc}</p>
+    </article>
+  `).join("");
+}
+
+function renderEvidence() {
+  document.querySelector("#evidenceList").innerHTML = evidences.map((item) => `
+    <article class="evidence-card">
+      <span class="evidence-icon">${item.icon}</span>
+      <div>
+        <strong>${item.title}</strong>
+        <p>${item.desc}</p>
+      </div>
+      <span class="score-pill">${item.score}</span>
+    </article>
+  `).join("");
+}
+
+function renderSkills() {
+  document.querySelector("#skillGrid").innerHTML = skills.map((skill) => `
+    <button class="skill-card ${skill.id === selectedSkill ? "is-selected" : ""}" data-skill="${skill.id}">
+      <h4>${skill.title}</h4>
+      <p>${skill.desc}</p>
+      <div class="skill-meta">${skill.tags.map((tag) => `<span class="tag ai">${tag}</span>`).join("")}</div>
+    </button>
+  `).join("");
+
+  document.querySelectorAll(".skill-card").forEach((card) => {
+    card.addEventListener("click", () => {
+      selectedSkill = card.dataset.skill;
+      renderSkills();
+    });
+  });
+
+  const active = skills.find((skill) => skill.id === selectedSkill);
+  setText("#skillTitle", active.title);
+  setText("#skillDesc", active.desc);
+  document.querySelector("#skillOutput").innerHTML = `
+    <p>Demo输出预览：</p>
+    <ul>${active.output.map((line) => `<li>${line}</li>`).join("")}</ul>
+  `;
+}
+
+function marketScore(agency) {
+  const project = document.querySelector("#projectSelect").value;
+  const weights = projects[project].weights;
+  const raw =
+    agency.human * weights.human +
+    agency.ai * weights.ai +
+    agency.spend * weights.spend +
+    agency.industryFit[project] * weights.industry +
+    agency.risk * weights.risk;
+  const total = weights.human + weights.ai + weights.spend + weights.industry;
+  return Math.max(40, Math.min(98, Math.round(raw / total)));
+}
+
+function filteredAgencies() {
+  const keyword = document.querySelector("#marketKeyword").value.trim();
+  return agencies
+    .map((agency) => ({ ...agency, score: marketScore(agency) }))
+    .filter((agency) => {
+      if (!keyword) return true;
+      return `${agency.name}${agency.industry}${agency.tags.join("")}${agency.note}`.includes(keyword);
+    })
+    .sort((a, b) => {
+      if (currentSort === "spend") return b.spend - a.spend;
+      if (currentSort === "human") return b.human - a.human;
+      if (currentSort === "risk") return a.risk - b.risk;
+      return b.score - a.score;
+    });
+}
+
+function scoreRow(label, value, cls = "") {
+  return `
+    <div class="score-row">
+      <span>${label}</span>
+      <div class="bar ${cls}"><span style="width:${value}%"></span></div>
+      <span>${value}</span>
+    </div>
+  `;
+}
+
+function renderMarket() {
+  const project = document.querySelector("#projectSelect").value;
+  const list = filteredAgencies();
+  if (!list.find((agency) => agency.id === selectedAgency) && list[0]) selectedAgency = list[0].id;
+
+  document.querySelector("#marketSummary").textContent = projects[project].summary;
+  document.querySelector("#marketActions").innerHTML = projects[project].actions.map((line) => `<li>${line}</li>`).join("");
+
+  document.querySelector("#marketList").innerHTML = list.map((agency) => `
+    <article class="agency-card ${agency.id === selectedAgency ? "is-selected" : ""}" data-agency="${agency.id}">
+      <div class="agency-head">
+        <h4>${agency.name}</h4>
+        <span class="score-pill">${agency.score}分</span>
+      </div>
+      <div class="agency-meta">
+        ${agency.tags.slice(0, 2).map((tag) => `<span class="tag hot">${tag}</span>`).join("")}
+        ${agency.tags.slice(2).map((tag) => `<span class="tag">${tag}</span>`).join("")}
+      </div>
+      <div class="score-stack">
+        ${scoreRow("经验", agency.human, "human")}
+        ${scoreRow("AI诊断", agency.ai, "ai")}
+        ${scoreRow("消耗", agency.spend)}
+        ${scoreRow("风险", agency.risk, "risk")}
+      </div>
+      <p class="agency-note">${agency.note}</p>
+    </article>
+  `).join("");
+
+  document.querySelectorAll(".agency-card").forEach((card) => {
+    card.addEventListener("click", () => {
+      selectedAgency = card.dataset.agency;
+      renderMarket();
+    });
+  });
+
+  const top = list.slice(0, 3);
+  document.querySelector("#marketRecommendation").innerHTML = top.map((agency, index) => {
+    const role = index === 0 ? "主承接" : index === 1 ? "备选资源" : "专项补位";
+    const riskText = agency.risk >= 35 ? "资源排期或客户冲突需人工确认。" : "风险可控，重点确认预算和服务边界。";
+    return `
+      <div class="rec-card">
+        <div class="rec-top">
+          <strong>${index + 1}. ${agency.name}</strong>
+          <span>${agency.score}分 · ${role}</span>
+        </div>
+        <p>${agency.note}</p>
+        <ul>
+          <li>来源标签：${agency.tags.slice(0, 3).join(" / ")}</li>
+          <li>评分依据：经验${agency.human}、AI诊断${agency.ai}、实时消耗${agency.spend}</li>
+          <li>人工判断：${riskText}</li>
+        </ul>
+      </div>
+    `;
+  }).join("");
+}
+
+function renderReviewQueue(submitted = false) {
+  const extra = submitted ? [{ title: "星耀增长 · 新增能力证明", desc: "千川3星证明、美妆案例、近90天消耗表已进入待审核。" }] : [];
+  const base = [
+    { title: "宝盾 · 图书达人资源更新", desc: "需要确认达人授权范围和本周排期。" },
+    { title: "深圳新广/卓尔 · 食品直播案例", desc: "补充参鲍一号和田野牧蜂直播诊断材料。" }
+  ];
+  document.querySelector("#reviewQueue").innerHTML = [...extra, ...base].map((item) => `
+    <article class="queue-card">
+      <strong>${item.title}</strong>
+      <p>${item.desc}</p>
+    </article>
+  `).join("");
+}
+
+function setView(view) {
+  currentView = view;
+  document.querySelectorAll(".nav-item").forEach((item) => item.classList.toggle("is-active", item.dataset.view === view));
+  Object.entries(views).forEach(([key, element]) => element.classList.toggle("is-active", key === view));
+  applyViewMeta(view);
+}
+
+document.querySelectorAll(".nav-item").forEach((button) => {
+  button.addEventListener("click", () => setView(button.dataset.view));
+});
+
+document.querySelectorAll(".segmented button").forEach((button) => {
+  button.addEventListener("click", () => {
+    document.querySelectorAll(".segmented button").forEach((item) => item.classList.remove("is-active"));
+    button.classList.add("is-active");
+    currentSort = button.dataset.sort;
+    renderMarket();
+  });
+});
+
+document.querySelector("#projectSelect").addEventListener("change", renderMarket);
+document.querySelector("#marketKeyword").addEventListener("input", renderMarket);
+
+document.querySelector("#primaryAction").addEventListener("click", () => {
+  if (currentView === "experience") {
+    document.querySelector("#experienceOutput").textContent = "评估结论已更新：该代理可进入试运营池，首批建议承接美妆直播诊断类项目；需要补充腾讯广告小店/直播消耗材料后再进入资源捕手市场高优先级推荐。";
+  }
+  if (currentView === "brain") {
+    renderSkills();
+    document.querySelector("#skillOutput").animate([{ opacity: 0.55 }, { opacity: 1 }], { duration: 500 });
+  }
+  if (currentView === "market") {
+    renderMarket();
+    document.querySelector("#marketRecommendation").animate([{ opacity: 0.55 }, { opacity: 1 }], { duration: 500 });
+  }
+  if (currentView === "submit") {
+    renderReviewQueue(true);
+  }
+});
+
+document.querySelector("#resetBtn").addEventListener("click", () => {
+  if (currentView === "market") {
+    document.querySelector("#projectSelect").value = "food";
+    document.querySelector("#marketKeyword").value = "";
+    currentSort = "fit";
+    document.querySelectorAll(".segmented button").forEach((item) => item.classList.toggle("is-active", item.dataset.sort === "fit"));
+    renderMarket();
+  }
+  if (currentView === "brain") {
+    selectedSkill = "diagnosis";
+    renderSkills();
+  }
+  if (currentView === "experience") {
+    document.querySelector("#experienceOutput").textContent = "该代理具备美妆直播投放经验，已有千川3星证明和美妆服务案例，可进入“美护直播/素材投放”候选池，但需要补充近90天腾讯广告消耗证明和服务团队稳定性材料。";
+  }
+  if (currentView === "submit") {
+    renderReviewQueue(false);
+  }
+});
+
+renderCriteria();
+renderEvidence();
+renderSkills();
+renderMarket();
+renderReviewQueue(false);
+setView("experience");
+
+</script>
+  </body>
+</html>
