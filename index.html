@@ -398,6 +398,7 @@ textarea:focus {
 .evidence-card,
 .skill-card,
 .agency-card,
+.opportunity-card,
 .rec-card,
 .queue-card {
   border: 1px solid var(--border);
@@ -570,6 +571,99 @@ textarea:focus {
   line-height: 1.6;
 }
 
+.demo-kicker {
+  margin: 0 0 12px;
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.diagnosis-demo h4 {
+  margin: 14px 0 10px;
+  font-size: 15px;
+}
+
+.trace-metrics {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.trace-metrics div {
+  min-height: 118px;
+  padding: 12px;
+  border: 1px solid #bdd1ea;
+  border-radius: 8px;
+  background: #ffffff;
+}
+
+.trace-metrics span,
+.project-score-card span {
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.trace-metrics strong {
+  display: block;
+  margin: 7px 0;
+  color: var(--blue);
+  font-size: 24px;
+  line-height: 1;
+}
+
+.trace-metrics p,
+.trace-table p,
+.next-actions li {
+  margin: 0;
+  color: var(--text);
+  font-size: 12px;
+  line-height: 1.55;
+}
+
+.trace-table {
+  display: grid;
+  gap: 10px;
+}
+
+.trace-table article {
+  padding: 12px;
+  border: 1px solid #bdd1ea;
+  border-radius: 8px;
+  background: #ffffff;
+}
+
+.trace-table strong {
+  display: block;
+  margin-bottom: 8px;
+  font-size: 14px;
+}
+
+.trace-table b {
+  display: inline-flex;
+  min-width: 66px;
+  margin-right: 8px;
+  color: var(--blue);
+}
+
+.next-actions {
+  margin-top: 12px;
+  padding: 12px;
+  border-radius: 8px;
+  background: #ffffff;
+}
+
+.next-actions strong {
+  display: block;
+  margin-bottom: 8px;
+  font-size: 14px;
+}
+
+.next-actions ul {
+  margin: 0;
+  padding-left: 18px;
+}
+
 .segmented {
   display: inline-flex;
   overflow: hidden;
@@ -633,6 +727,180 @@ textarea:focus {
   background: var(--red);
 }
 
+.resource-map {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+  margin-bottom: 14px;
+}
+
+.resource-map div {
+  min-height: 82px;
+  padding: 12px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--surface-soft);
+}
+
+.resource-map strong,
+.resource-map span,
+.helper-field p {
+  display: block;
+}
+
+.resource-map strong {
+  margin-bottom: 6px;
+  font-size: 14px;
+}
+
+.resource-map span,
+.helper-field p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.45;
+}
+
+.industry-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.industry-tabs button {
+  height: 34px;
+  padding: 0 12px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  color: var(--text);
+  background: #ffffff;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.industry-tabs button.is-active {
+  border-color: var(--teal);
+  color: #ffffff;
+  background: var(--teal);
+}
+
+.opportunity-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  margin-bottom: 14px;
+}
+
+.opportunity-card {
+  min-height: 278px;
+  padding: 14px;
+}
+
+.opportunity-card.is-selected {
+  border-color: #7aa9da;
+  box-shadow: 0 0 0 3px rgba(31, 95, 159, 0.12);
+}
+
+.opportunity-top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 10px;
+}
+
+.opportunity-top h4 {
+  margin: 5px 0 0;
+  font-size: 16px;
+  line-height: 1.25;
+}
+
+.opportunity-top strong {
+  display: grid;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  border-radius: 8px;
+  color: #ffffff;
+  background: var(--blue);
+  font-size: 18px;
+}
+
+.demo-label {
+  display: inline-flex;
+  height: 22px;
+  align-items: center;
+  padding: 0 8px;
+  border-radius: 999px;
+  color: var(--purple);
+  background: var(--purple-soft);
+  font-size: 12px;
+  font-weight: 800;
+}
+
+.opportunity-card p,
+.opportunity-card li {
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+.opportunity-card p {
+  margin: 0 0 10px;
+}
+
+.opportunity-card ul {
+  margin: 10px 0;
+  padding-left: 18px;
+}
+
+.opportunity-meta,
+.listed-row,
+.source-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.opportunity-meta span,
+.listed-row span {
+  display: inline-flex;
+  align-items: center;
+  min-height: 24px;
+  padding: 0 8px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.opportunity-meta span {
+  color: var(--teal);
+  background: var(--teal-soft);
+}
+
+.listed-row span {
+  color: var(--gold);
+  background: var(--gold-soft);
+}
+
+.source-row a,
+.action-plan a {
+  color: var(--blue);
+  font-size: 12px;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.source-row a:hover,
+.action-plan a:hover {
+  text-decoration: underline;
+}
+
+.compact-row {
+  align-items: end;
+}
+
 .agency-list {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -640,7 +908,8 @@ textarea:focus {
 }
 
 .agency-card {
-  min-height: 244px;
+  position: relative;
+  min-height: 278px;
   padding: 14px;
 }
 
@@ -712,10 +981,61 @@ textarea:focus {
   background: var(--red);
 }
 
+.agency-note {
+  padding-bottom: 34px;
+}
+
+.select-pill {
+  position: absolute;
+  right: 14px;
+  bottom: 14px;
+  height: 30px;
+  padding: 0 10px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  color: var(--blue);
+  background: var(--blue-soft);
+  font-size: 12px;
+  font-weight: 800;
+}
+
+.agency-card.is-selected .select-pill {
+  border-color: var(--teal);
+  color: #ffffff;
+  background: var(--teal);
+}
+
 .recommendation {
   display: grid;
   gap: 12px;
   margin-top: 14px;
+}
+
+.project-score-card {
+  display: grid;
+  grid-template-columns: 112px minmax(0, 1fr);
+  gap: 14px;
+  align-items: center;
+  padding: 14px;
+  border: 1px solid #bdd1ea;
+  border-radius: 8px;
+  background: var(--blue-soft);
+}
+
+.project-score-card strong {
+  display: block;
+  margin-top: 6px;
+  color: var(--blue);
+  font-size: 42px;
+  line-height: 1;
+}
+
+.project-score-card p {
+  margin: 0;
+  color: var(--text);
+  font-size: 15px;
+  font-weight: 800;
+  line-height: 1.45;
 }
 
 .rec-card {
@@ -854,6 +1174,10 @@ textarea:focus {
   .market-layout {
     grid-template-columns: 1fr;
   }
+
+  .resource-map {
+    grid-template-columns: 1fr;
+  }
 }
 
 @media (max-width: 760px) {
@@ -865,7 +1189,9 @@ textarea:focus {
   .module-nav,
   .metrics,
   .criteria-grid,
+  .trace-metrics,
   .skill-grid,
+  .opportunity-grid,
   .agency-list,
   .form-grid,
   .project-row {
@@ -1068,8 +1394,8 @@ textarea:focus {
             <div class="panel">
               <div class="panel-heading">
                 <div>
-                  <h3>代理能力市场</h3>
-                  <p>代理标签来自经验存储，评分同时结合AI工具结果、实时消耗、行业机会和风险校正。</p>
+                  <h3>资源捕手：行业机会信息流 × 服务商选择</h3>
+                  <p>资源不只是代理名单，也包括行业动态、上市公司信号、平台大促策略和AI给出的分行业机会判断。</p>
                 </div>
                 <div class="segmented" role="tablist" aria-label="排序方式">
                   <button class="is-active" data-sort="fit">适配</button>
@@ -1079,19 +1405,33 @@ textarea:focus {
                 </div>
               </div>
 
-              <div class="project-row">
+              <div class="resource-map">
+                <div>
+                  <strong>1. 行业机会资源</strong>
+                  <span>公开行业信息、上市公司线索、节点策略、AI机会判断</span>
+                </div>
+                <div>
+                  <strong>2. 服务商资源</strong>
+                  <span>经验标签、AI诊断、实时消耗、风险校正</span>
+                </div>
+                <div>
+                  <strong>3. 项目叉乘</strong>
+                  <span>选择机会 × 多个服务商，推演项目效果和跟进动作</span>
+                </div>
+              </div>
+
+              <div class="industry-tabs" id="industryTabs" aria-label="行业选择"></div>
+              <div id="opportunityGrid" class="opportunity-grid"></div>
+
+              <div class="project-row compact-row">
                 <label class="field">
-                  <span>当前项目</span>
-                  <select id="projectSelect">
-                    <option value="food">食品K800小店/直播冲门槛</option>
-                    <option value="book">图书达人内容共创 x ADQ放大</option>
-                    <option value="beauty">美妆直播掉量修复</option>
-                  </select>
-                </label>
-                <label class="field">
-                  <span>能力关键词</span>
+                  <span>服务商关键词</span>
                   <input id="marketKeyword" type="search" placeholder="如 千川、美妆、直播、小店" />
                 </label>
+                <div class="field helper-field">
+                  <span>选择方式</span>
+                  <p>点击服务商卡片即可加入或移出项目组合。</p>
+                </div>
               </div>
 
               <div class="score-legend">
@@ -1107,13 +1447,13 @@ textarea:focus {
             <aside class="panel">
               <div class="panel-heading compact">
                 <div>
-                  <h3>资源捕手推荐</h3>
-                  <p id="marketSummary">当前项目需要小店/直播放量、食品经验和短期可投入资源。</p>
+                  <h3>项目叉乘判断</h3>
+                  <p id="marketSummary">当前选择会把行业机会与多个服务商能力进行组合推演。</p>
                 </div>
               </div>
               <div id="marketRecommendation" class="recommendation"></div>
               <div class="action-plan">
-                <h4>渠道经理人工判断点</h4>
+                <h4>可追踪输入与人工判断点</h4>
                 <ol id="marketActions"></ol>
               </div>
             </aside>
@@ -1192,10 +1532,10 @@ const viewMeta = {
     metrics: ["已接入Skill", "4", "可调用工具", "自动化环节", "13", "替代节点", "日均节省", "2.8h", "示意估算", "需人工复核", "5", "策略判断"]
   },
   market: {
-    title: "资源捕手：代理能力市场",
-    subtitle: "基于经验存储和智能大脑沉淀的标签，再结合实时消耗和行业机会，为项目筛选合适代理。",
-    action: "生成匹配方案",
-    metrics: ["候选代理", "7", "能力标签入池", "实时消耗信号", "24", "行业/链路指标", "平均适配度", "84", "综合打分", "待人工判断", "4", "关系/预算/风险"]
+    title: "资源捕手：行业机会 × 服务商组合",
+    subtitle: "先从行业动态里捕捉机会，再从代理能力市场里选择服务商，最后让AI判断项目组合的预期效果。",
+    action: "生成项目推演",
+    metrics: ["行业机会", "12", "六行业信息流", "候选服务商", "8", "能力标签入池", "项目适配度", "86", "组合推演", "待人工判断", "4", "关系/预算/风险"]
   },
   submit: {
     title: "代理自提交：补材料提升评级",
@@ -1221,13 +1561,49 @@ const evidences = [
   { icon: "数", title: "近90天消耗材料", desc: "仍待补齐腾讯广告侧分行业/链路消耗证明。", score: "待补" }
 ];
 
+const diagnosisDemo = {
+  title: "卓尔/凯乐石账户诊断Demo",
+  desc: "模拟输入：卓尔/深圳新广周度K1预警 + 凯乐石直购小程序与冲锋衣品类对标。",
+  cards: [
+    { label: "诊断等级", value: "可放量", text: "凯乐石直购已连续稳定超过ROI 10考核线，适合作为服饰直购放量样例。" },
+    { label: "核心机会", value: "直购", text: "冲锋衣品类中直购链路效率显著优于CID和直播，适合加预算防守。" },
+    { label: "渠道动作", value: "抢增量", text: "卓尔当前不是唯一承接方，需要用高ROI商品和素材证明争取更多预算迁移。" }
+  ],
+  traces: [
+    {
+      claim: "凯乐石直购小程序不是偶发跑高，已稳定跑通。",
+      source: "AData效果口径：广州凯乐石运动科技有限公司 / 直购 / k1_frame",
+      metric: "2026-05-01至05-19消耗45.8万，日均2.4万，下单ROI 20.30，19天ROI均>=10。",
+      action: "给客户侧话术可强调ROI安全垫和继续充值放量依据。"
+    },
+    {
+      claim: "冲锋衣品类适合优先走直购链路。",
+      source: "AData品类对标：marketing_asset_attr_cate包含冲锋衣",
+      metric: "品类效果口径ROI 9.95；直购ROI 17.19，CID ROI 2.73，直播ROI 6.89。",
+      action: "把新增预算优先放在直购链路，直播和CID保留观察位。"
+    },
+    {
+      claim: "凯乐石商品结构有放量空间，但要防素材密度风险。",
+      source: "AData商品Top：凯乐石直购商品明细",
+      metric: "Top1占比14.0%，Top3合计36.4%；部分商品如FUGA越野跑山鞋选购指南素材仅45个。",
+      action: "放量前补充素材包，避免单商品或少素材疲劳。"
+    },
+    {
+      claim: "卓尔整体盘增长，但需把服饰机会变成专项承接。",
+      source: "AData周度预警：深圳新广/卓尔K1，2026-05-18至05-24",
+      metric: "本周K1日均149.1万，环比+12.1%；服饰日均42.9万，环比+17.8%；直购日均11.3万，环比+21.0%。",
+      action: "以凯乐石作为服饰直购样例，推动卓尔输出3天加预算和素材补给计划。"
+    }
+  ],
+  next: ["复核凯乐石近7天新增预算是否向直购倾斜。", "让服务商补齐冲锋衣/跑山鞋素材更新节奏。", "对微盟、上海可为、卓尔三方承接份额做周度监控。"]
+};
+
 const skills = [
   {
     id: "diagnosis",
     title: "账户诊断Skill",
-    desc: "拆解代理/客户/链路消耗，输出红黄绿预警和修复动作。",
-    tags: ["周度预警", "AData口径", "掉量归因"],
-    output: ["深圳新广本周食品直播增长，但美妆直播局部掉量。", "P0客户需确认直播排期、素材审核、预算变化。", "可直接生成给代理的三项反馈话术：原因、动作、恢复时间。"]
+    desc: "拆解代理/客户/链路消耗，输出红黄绿预警、证据链和修复动作。",
+    tags: ["周度预警", "AData口径", "可追踪结论"]
   },
   {
     id: "selection",
@@ -1252,122 +1628,343 @@ const skills = [
   }
 ];
 
-const projects = {
-  food: {
-    summary: "食品K800项目需要小店/直播放量、食品经验、短期可投入资源，以及冲4.5万有效新客门槛的执行力。",
-    weights: { human: 22, ai: 18, spend: 26, industry: 24, risk: -10 },
-    actions: ["确认客户当前小店/直播消耗缺口和预计达标时间。", "约排名前二代理输出3天试投计划和客户侧配合项。", "人工判断代理是否真能投入投手与素材资源。", "一周后复盘达标结果，并写入经验存储。"]
-  },
-  book: {
-    summary: "图书项目需要内容资源、达人/素材能力、ADQ放大经验，以及客户图书/佣金/授权的闭环能力。",
-    weights: { human: 24, ai: 26, spend: 14, industry: 24, risk: -12 },
-    actions: ["确认客户图书、佣金、素材授权和ROI目标。", "匹配内容/达人能力强的代理先做小预算测试。", "人工判断内容版权、达人结算和代理服务边界。", "沉淀图书达人内容共创 x ADQ放大案例。"]
-  },
-  beauty: {
-    summary: "美妆掉量修复需要直播诊断、素材效率判断、竞媒经验迁移和高频复盘能力。",
-    weights: { human: 20, ai: 26, spend: 24, industry: 18, risk: -12 },
-    actions: ["用账户诊断Skill拆解掉量来自客户、链路、素材还是排期。", "匹配具备美妆直播和素材诊断能力的代理。", "人工判断客户预算是否转移，以及原代理是否仍可控。", "输出红黄绿客户清单和恢复动作。"]
-  }
+const industryNames = {
+  beauty: "美妆",
+  food: "食品",
+  daily: "消电日百",
+  apparel: "服饰",
+  book: "图书",
+  home: "家居"
 };
+
+const industryOpportunities = [
+  {
+    id: "beauty-live-repair",
+    industry: "beauty",
+    title: "美妆直播掉量修复",
+    signal: 82,
+    urgency: "高",
+    route: "直播 / 小店 / 素材诊断",
+    goal: "锁定掉量客户，判断是排期、素材、预算还是账户问题，并匹配美妆直播服务商修复。",
+    listed: ["珀莱雅 603605.SH", "丸美股份 603983.SH", "巨子生物 2367.HK"],
+    signals: ["化妆品类1-4月零售额同比+5.6%。", "抖音商城618第一阶段成交额破亿元美妆品牌同比+75%。"],
+    sources: [
+      { label: "国家统计局社零数据", url: "https://www.stats.gov.cn/sj/zxfbhjd/202605/t20260518_1963727.html" },
+      { label: "抖音商城618第一阶段数据", url: "https://www.ithome.com/0/953/959.htm" }
+    ],
+    serviceNeeds: ["美妆案例", "直播诊断", "素材团队", "客户分层"],
+    recommendedAgencyIds: ["xingyao", "union"],
+    risk: "618前后折扣和达人资源波动大，需要人工确认客户预算是否真实可恢复。"
+  },
+  {
+    id: "beauty-new-product",
+    industry: "beauty",
+    title: "功效护肤新品种草转化",
+    signal: 76,
+    urgency: "中",
+    route: "内容种草 / 小店承接 / 搜索回流",
+    goal: "围绕新品、成分、功效词做内容素材池，再用小店和直播承接转化。",
+    listed: ["上海家化 600315.SH", "贝泰妮 300957.SZ", "水羊股份 300740.SZ"],
+    signals: ["美妆仍是大促强品类，适合用内容素材驱动搜索和店播。", "平台消费券与AI工具降低商家启动门槛。"],
+    sources: [
+      { label: "抖音商城618第一阶段数据", url: "https://www.ithome.com/0/953/959.htm" }
+    ],
+    serviceNeeds: ["素材二创", "小店经营", "直播投放", "美妆案例"],
+    recommendedAgencyIds: ["xingyao", "weimeng"],
+    risk: "功效宣称和素材合规边界需要人工复核。"
+  },
+  {
+    id: "food-k800-live",
+    industry: "food",
+    title: "食品K800小店/直播冲门槛",
+    signal: 88,
+    urgency: "高",
+    route: "小店 / 直播 / K800 4.5万门槛",
+    goal: "圈选K800或行业重点客户，测算小店/直播消耗缺口，并用服务商短期冲有效新客。",
+    listed: ["三只松鼠 300783.SZ", "盐津铺子 002847.SZ", "东鹏饮料 605499.SH"],
+    signals: ["粮油食品类1-4月零售额同比+8.6%。", "网上商品零售中吃类商品同比+15.6%。"],
+    sources: [
+      { label: "国家统计局社零数据", url: "https://www.stats.gov.cn/sj/zxfbhjd/202605/t20260518_1963727.html" }
+    ],
+    serviceNeeds: ["食品直播", "小店放量", "开店启动", "区域资源"],
+    recommendedAgencyIds: ["zhuoer", "xiaoniu"],
+    risk: "短期冲门槛容易变成一次性消耗，需同步判断客户货盘、履约和复购。"
+  },
+  {
+    id: "food-gift-pack",
+    industry: "food",
+    title: "节点囤货与礼盒转化",
+    signal: 73,
+    urgency: "中",
+    route: "直播大场 / 商品卡 / 私域复购",
+    goal: "结合端午、暑期、世界杯等节点，寻找礼盒、饮料、零食的内容投放窗口。",
+    listed: ["良品铺子 603719.SH", "好想你 002582.SZ", "洽洽食品 002557.SZ"],
+    signals: ["食品基础消费仍增长，适合用节点货盘做短周期转化。", "平台大促强调消费券和免凑单，利好囤货型商品。"],
+    sources: [
+      { label: "国家统计局社零数据", url: "https://www.stats.gov.cn/sj/zxfbhjd/202605/t20260518_1963727.html" },
+      { label: "抖音电商618活动信息", url: "https://www.ithome.com/0/950/971.htm" }
+    ],
+    serviceNeeds: ["食品直播", "小店经营", "客户池大"],
+    recommendedAgencyIds: ["zhuoer", "weimeng"],
+    risk: "节点货盘需要确认价格力、库存和发货能力。"
+  },
+  {
+    id: "daily-ai-gadget",
+    industry: "daily",
+    title: "AI小家电与国补换新",
+    signal: 84,
+    urgency: "高",
+    route: "小店 / 直购 / 搜索承接",
+    goal: "用AI终端、清凉小家电、个护电器等趋势词找客户，匹配能做商品卡与直购承接的服务商。",
+    listed: ["科沃斯 603486.SH", "石头科技 688169.SH", "倍轻松 688793.SH"],
+    signals: ["通讯器材类1-4月零售额同比+17.7%。", "618期间AI手机、AI电脑、AI眼镜等智能终端同比增速均突破100%。"],
+    sources: [
+      { label: "国家统计局社零数据", url: "https://www.stats.gov.cn/sj/zxfbhjd/202605/t20260518_1963727.html" },
+      { label: "京东618 AI消费趋势", url: "https://finance.sina.com.cn/jjxw/2026-05-27/doc-inhzikrq8434696.shtml" }
+    ],
+    serviceNeeds: ["直购", "素材团队", "商品卡", "小店经营"],
+    recommendedAgencyIds: ["weimeng", "union"],
+    risk: "家电大盘仍有结构性压力，需看国补覆盖城市和商品毛利。"
+  },
+  {
+    id: "daily-cleaning",
+    industry: "daily",
+    title: "日百家清高频复购",
+    signal: 72,
+    urgency: "中",
+    route: "小店 / 直播 / 复购人群",
+    goal: "围绕家清、驱蚊、防晒、清凉小件等季节需求，做轻量跑品和素材测款。",
+    listed: ["公牛集团 603195.SH", "蓝月亮 6993.HK", "倍加洁 603059.SH"],
+    signals: ["日用品类1-4月零售额同比+5.4%。", "立夏以来清凉小家电整体成交额环比超三倍。"],
+    sources: [
+      { label: "国家统计局社零数据", url: "https://www.stats.gov.cn/sj/zxfbhjd/202605/t20260518_1963727.html" },
+      { label: "抖音电商初夏消费趋势", url: "https://www.cndsw.com.cn/enterprise/92238.html" }
+    ],
+    serviceNeeds: ["开店启动", "小店首耗", "区域资源", "素材团队"],
+    recommendedAgencyIds: ["xiaoniu", "union"],
+    risk: "跑品类客户容易分散，需要设定首耗和ROI止损线。"
+  },
+  {
+    id: "apparel-outdoor",
+    industry: "apparel",
+    title: "户外服饰直购放量",
+    signal: 90,
+    urgency: "高",
+    route: "直购 / 商品素材 / 预算迁移",
+    goal: "以凯乐石冲锋衣和跑山鞋为样例，识别高ROI商品，推动客户充值和预算迁移。",
+    listed: ["安踏体育 2020.HK", "李宁 2331.HK", "探路者 300005.SZ"],
+    signals: ["服装鞋帽针纺织品类1-4月零售额同比+8.1%。", "清凉服饰、山系防晒衣、轻户外场景在初夏明显升温。"],
+    sources: [
+      { label: "国家统计局社零数据", url: "https://www.stats.gov.cn/sj/zxfbhjd/202605/t20260518_1963727.html" },
+      { label: "抖音电商初夏消费趋势", url: "https://www.cndsw.com.cn/enterprise/92238.html" }
+    ],
+    serviceNeeds: ["直购", "服饰", "素材团队", "周度预警"],
+    recommendedAgencyIds: ["zhuoer", "kewei"],
+    risk: "放量依赖商品素材密度，低素材商品需先补基建。"
+  },
+  {
+    id: "apparel-cooling",
+    industry: "apparel",
+    title: "清凉防晒内容爆品",
+    signal: 78,
+    urgency: "中",
+    route: "短视频 / 直播 / 小店",
+    goal: "围绕防晒衣、冰丝速干裤、凉感服饰做内容测款和直播转化。",
+    listed: ["比音勒芬 002832.SZ", "波司登 3998.HK", "特步国际 1368.HK"],
+    signals: ["清凉服饰成交额环比增长73%，防晒服饰增长47%。", "山系防晒衣相关搜索热度环比超22倍。"],
+    sources: [
+      { label: "抖音电商初夏消费趋势", url: "https://www.cndsw.com.cn/enterprise/92238.html" }
+    ],
+    serviceNeeds: ["直播投放", "素材二创", "服饰", "小店经营"],
+    recommendedAgencyIds: ["kewei", "xingyao"],
+    risk: "热词生命周期短，需要快速测款和及时下线。"
+  },
+  {
+    id: "book-content-adq",
+    industry: "book",
+    title: "图书达人内容共创 × ADQ放大",
+    signal: 86,
+    urgency: "高",
+    route: "短视频素材 / 达人 / ADQ放大",
+    goal: "用达人脚本和短视频内容解决图书素材供给不足，再由代理承接混剪和投流放大。",
+    listed: ["中信出版 300788.SZ", "中国出版 601949.SH", "中南传媒 601098.SH"],
+    signals: ["2025年内容电商码洋同比+30.43%，首次成为图书最大零售细分渠道。", "截至2026年3月近一年，图书短视频带动订单量同比+99%。"],
+    sources: [
+      { label: "开卷图书零售趋势报道", url: "https://finance.sina.com.cn/jjxw/2026-01-16/doc-inhhmnzi2999940.shtml" },
+      { label: "抖音电商阅读趋势图鉴报道", url: "https://news.bjd.com.cn/2026/04/24/11709419.shtml" }
+    ],
+    serviceNeeds: ["图书案例", "素材二创", "达人撮合", "ADQ放大"],
+    recommendedAgencyIds: ["weimeng", "yixin", "baodun"],
+    risk: "达人授权、佣金、样书和二创版权必须先对齐。"
+  },
+  {
+    id: "book-new-release",
+    industry: "book",
+    title: "出版社新书发布大场",
+    signal: 74,
+    urgency: "中",
+    route: "新书发布 / 店播 / 全域运营",
+    goal: "优先选择国有出版社或重磅IP图书，匹配能做活动策划和视频号全域运营的服务商。",
+    listed: ["中文传媒 600373.SH", "凤凰传媒 601928.SH", "读客文化 301025.SZ"],
+    signals: ["作家对谈、书展直播、文化溯源直播等正在成为图书内容表达方式。", "内容电商让图书从人找货转向货找人。"],
+    sources: [
+      { label: "抖音电商阅读趋势图鉴报道", url: "https://news.bjd.com.cn/2026/04/24/11709419.shtml" },
+      { label: "开卷图书零售趋势报道", url: "https://finance.sina.com.cn/jjxw/2026-01-16/doc-inhhmnzi2999940.shtml" }
+    ],
+    serviceNeeds: ["新书发布", "全域运营", "活动策划", "代播代投"],
+    recommendedAgencyIds: ["yixin", "weimeng"],
+    risk: "大型活动周期长，短期提收需配合日常投放承接。"
+  },
+  {
+    id: "home-ai-scene",
+    industry: "home",
+    title: "AI家居场景新品",
+    signal: 79,
+    urgency: "中",
+    route: "新品种草 / 直购 / 全域回流",
+    goal: "围绕智能卫浴、智能床垫、AI家居等新品，做场景内容和站内外回流承接。",
+    listed: ["欧派家居 603833.SH", "顾家家居 603816.SH", "喜临门 603008.SH"],
+    signals: ["家具类1-4月零售额同比-1.4%，行业需要新品和场景化拉动。", "京东JoyInside已与近200个家电家居、机器人等品牌合作。"],
+    sources: [
+      { label: "国家统计局社零数据", url: "https://www.stats.gov.cn/sj/zxfbhjd/202605/t20260518_1963727.html" },
+      { label: "京东618 AI消费趋势", url: "https://finance.sina.com.cn/jjxw/2026-05-27/doc-inhzikrq8434696.shtml" }
+    ],
+    serviceNeeds: ["直购", "全域运营", "活动策划", "素材团队"],
+    recommendedAgencyIds: ["weimeng", "yixin"],
+    risk: "高客单品类转化周期长，不能只看短期ROI。"
+  },
+  {
+    id: "home-cooling-bedding",
+    industry: "home",
+    title: "清凉家居与夏季寝具",
+    signal: 77,
+    urgency: "中",
+    route: "短视频 / 小店 / 直播",
+    goal: "围绕清凉寝具、居家避暑和夏季家纺，快速测内容和直播间承接。",
+    listed: ["罗莱生活 002293.SZ", "梦百合 603313.SH", "索菲亚 002572.SZ"],
+    signals: ["清凉寝具成交额环比增长234%。", "初夏消费从基础降温延伸至科技面料、风格穿搭和多场景出行。"],
+    sources: [
+      { label: "抖音电商初夏消费趋势", url: "https://www.cndsw.com.cn/enterprise/92238.html" }
+    ],
+    serviceNeeds: ["小店经营", "直播投放", "素材二创", "区域资源"],
+    recommendedAgencyIds: ["xiaoniu", "union"],
+    risk: "季节窗口短，需在素材测试后迅速判断是否放量。"
+  }
+];
 
 const agencies = [
   {
     id: "xingyao",
     name: "星耀增长",
-    industry: "美护",
+    industry: "美妆",
     available: true,
     tags: ["千川3星", "美妆案例", "直播投放", "素材团队"],
     human: 86,
     ai: 78,
     spend: 72,
-    industryFit: { food: 52, book: 45, beauty: 94 },
+    industryFit: { beauty: 94, food: 52, daily: 58, apparel: 76, book: 45, home: 54 },
     risk: 28,
-    note: "前期经验输入较完整，适合美妆直播掉量修复；仍需补腾讯广告近90天消耗证明。"
+    note: "前期经验输入较完整，适合美妆直播掉量修复和防晒服饰内容测款。"
   },
   {
     id: "zhuoer",
     name: "深圳新广/卓尔",
-    industry: "食品饮料",
+    industry: "食品/服饰",
     available: true,
-    tags: ["食品直播", "小店放量", "周度预警", "客户池大"],
+    tags: ["食品直播", "小店放量", "周度预警", "客户池大", "直购"],
     human: 82,
     ai: 88,
     spend: 92,
-    industryFit: { food: 95, book: 48, beauty: 72 },
+    industryFit: { beauty: 72, food: 95, daily: 68, apparel: 88, book: 48, home: 56 },
     risk: 32,
-    note: "食品和小店/直播消耗基础强，适合食品K800冲门槛和周度经营预警。"
+    note: "食品和小店/直播消耗基础强，也能承接凯乐石这类服饰直购放量机会。"
   },
   {
     id: "weimeng",
     name: "微盟营销",
-    industry: "图书教育",
+    industry: "图书/全域",
     available: true,
-    tags: ["ADQ放大", "素材二创", "图书案例", "小店经营"],
+    tags: ["ADQ放大", "素材二创", "图书案例", "小店经营", "直购"],
     human: 88,
     ai: 90,
     spend: 76,
-    industryFit: { food: 64, book: 96, beauty: 62 },
+    industryFit: { beauty: 70, food: 64, daily: 82, apparel: 72, book: 96, home: 84 },
     risk: 22,
-    note: "适合图书内容测试后的混剪放大，也能承接小店经营链路。"
+    note: "适合图书内容测试后的混剪放大，也能承接小店经营和全域回流。"
   },
   {
     id: "yixin",
     name: "上海亦芯",
-    industry: "图书教育",
+    industry: "图书/家居",
     available: true,
     tags: ["新书发布", "全域运营", "活动策划", "代播代投"],
     human: 84,
     ai: 80,
     spend: 68,
-    industryFit: { food: 48, book: 92, beauty: 55 },
+    industryFit: { beauty: 55, food: 48, daily: 62, apparel: 58, book: 92, home: 82 },
     risk: 24,
-    note: "适合国有出版社、新书发布大场和视频号全域运营标杆。"
+    note: "适合国有出版社、新书发布大场，以及需要活动策划的家居新品项目。"
   },
   {
     id: "union",
     name: "联合互赢",
-    industry: "美护",
+    industry: "美妆/日百",
     available: true,
-    tags: ["直播诊断", "客户分层", "小店链路", "美护经验"],
+    tags: ["直播诊断", "客户分层", "小店链路", "美护经验", "素材团队"],
     human: 76,
     ai: 92,
     spend: 82,
-    industryFit: { food: 70, book: 58, beauty: 88 },
+    industryFit: { beauty: 88, food: 70, daily: 82, apparel: 64, book: 58, home: 70 },
     risk: 26,
     note: "适合做直播链路预警、客户可控性判断和红黄绿客户管理。"
   },
   {
     id: "xiaoniu",
     name: "小牛",
-    industry: "食品饮料",
+    industry: "食品/日百",
     available: true,
     tags: ["开店启动", "小店首耗", "中盘客户", "区域资源"],
     human: 72,
     ai: 70,
     spend: 74,
-    industryFit: { food: 86, book: 58, beauty: 48 },
+    industryFit: { beauty: 48, food: 86, daily: 78, apparel: 55, book: 58, home: 74 },
     risk: 18,
-    note: "适合食品中盘客户从0到1启动，以及小店首耗和轻量陪跑。"
+    note: "适合食品、日百、家居中盘客户从0到1启动，以及小店首耗和轻量陪跑。"
   },
   {
     id: "baodun",
     name: "宝盾",
-    industry: "图书教育",
+    industry: "图书",
     available: false,
     tags: ["达人撮合", "图书分销", "内容测试", "资源排期紧"],
     human: 80,
     ai: 78,
     spend: 62,
-    industryFit: { food: 42, book: 86, beauty: 52 },
+    industryFit: { beauty: 52, food: 42, daily: 46, apparel: 48, book: 86, home: 44 },
     risk: 42,
-    note: "适合图书达人合作，但当前资源排期紧，需要备选代理共同承接。"
+    note: "适合图书达人合作，但当前资源排期紧，需要备选服务商共同承接。"
+  },
+  {
+    id: "kewei",
+    name: "上海可为",
+    industry: "服饰户外",
+    available: true,
+    tags: ["服饰", "直购", "户外", "素材团队", "商品卡"],
+    human: 82,
+    ai: 76,
+    spend: 78,
+    industryFit: { beauty: 58, food: 48, daily: 62, apparel: 94, book: 42, home: 56 },
+    risk: 24,
+    note: "适合服饰、户外、冲锋衣和跑山鞋类直购项目，能补充服饰商品侧经验。"
   }
 ];
 
 let currentView = "experience";
 let selectedSkill = "diagnosis";
 let currentSort = "fit";
-let selectedAgency = "zhuoer";
+let selectedIndustry = "food";
+let selectedOpportunity = "food-k800-live";
+let selectedAgencies = new Set(["zhuoer", "xiaoniu"]);
 
 const views = {
   experience: document.querySelector("#experienceView"),
@@ -1378,6 +1975,10 @@ const views = {
 
 function setText(id, text) {
   document.querySelector(id).textContent = text;
+}
+
+function clamp(value, min, max) {
+  return Math.max(min, Math.min(max, value));
 }
 
 function applyViewMeta(view) {
@@ -1425,6 +2026,38 @@ function renderEvidence() {
   `).join("");
 }
 
+function renderDiagnosisDemo() {
+  return `
+    <div class="diagnosis-demo">
+      <p class="demo-kicker">${diagnosisDemo.desc}</p>
+      <div class="trace-metrics">
+        ${diagnosisDemo.cards.map((card) => `
+          <div>
+            <span>${card.label}</span>
+            <strong>${card.value}</strong>
+            <p>${card.text}</p>
+          </div>
+        `).join("")}
+      </div>
+      <h4>诊断结论可追踪</h4>
+      <div class="trace-table">
+        ${diagnosisDemo.traces.map((row) => `
+          <article>
+            <strong>${row.claim}</strong>
+            <p><b>证据来源</b>${row.source}</p>
+            <p><b>关键指标</b>${row.metric}</p>
+            <p><b>建议动作</b>${row.action}</p>
+          </article>
+        `).join("")}
+      </div>
+      <div class="next-actions">
+        <strong>AI生成后仍需人工复核</strong>
+        <ul>${diagnosisDemo.next.map((line) => `<li>${line}</li>`).join("")}</ul>
+      </div>
+    </div>
+  `;
+}
+
 function renderSkills() {
   document.querySelector("#skillGrid").innerHTML = skills.map((skill) => `
     <button class="skill-card ${skill.id === selectedSkill ? "is-selected" : ""}" data-skill="${skill.id}">
@@ -1444,29 +2077,89 @@ function renderSkills() {
   const active = skills.find((skill) => skill.id === selectedSkill);
   setText("#skillTitle", active.title);
   setText("#skillDesc", active.desc);
+
+  if (active.id === "diagnosis") {
+    document.querySelector("#skillOutput").innerHTML = renderDiagnosisDemo();
+    return;
+  }
+
   document.querySelector("#skillOutput").innerHTML = `
     <p>Demo输出预览：</p>
     <ul>${active.output.map((line) => `<li>${line}</li>`).join("")}</ul>
   `;
 }
 
-function marketScore(agency) {
-  const project = document.querySelector("#projectSelect").value;
-  const weights = projects[project].weights;
-  const raw =
-    agency.human * weights.human +
-    agency.ai * weights.ai +
-    agency.spend * weights.spend +
-    agency.industryFit[project] * weights.industry +
-    agency.risk * weights.risk;
-  const total = weights.human + weights.ai + weights.spend + weights.industry;
-  return Math.max(40, Math.min(98, Math.round(raw / total)));
+function activeOpportunity() {
+  return industryOpportunities.find((item) => item.id === selectedOpportunity) || industryOpportunities[0];
+}
+
+function renderIndustryTabs() {
+  document.querySelector("#industryTabs").innerHTML = Object.entries(industryNames).map(([id, name]) => `
+    <button class="${id === selectedIndustry ? "is-active" : ""}" data-industry="${id}">${name}</button>
+  `).join("");
+
+  document.querySelectorAll("#industryTabs button").forEach((button) => {
+    button.addEventListener("click", () => {
+      selectedIndustry = button.dataset.industry;
+      const next = industryOpportunities.find((item) => item.industry === selectedIndustry);
+      selectedOpportunity = next.id;
+      selectedAgencies = new Set(next.recommendedAgencyIds);
+      renderMarket();
+    });
+  });
+}
+
+function renderOpportunities() {
+  const opportunities = industryOpportunities.filter((item) => item.industry === selectedIndustry);
+  document.querySelector("#opportunityGrid").innerHTML = opportunities.map((item) => `
+    <article class="opportunity-card ${item.id === selectedOpportunity ? "is-selected" : ""}" data-opportunity="${item.id}">
+      <div class="opportunity-top">
+        <div>
+          <span class="demo-label">${industryNames[item.industry]}机会</span>
+          <h4>${item.title}</h4>
+        </div>
+        <strong>${item.signal}</strong>
+      </div>
+      <p>${item.goal}</p>
+      <div class="opportunity-meta">
+        <span>${item.route}</span>
+        <span>紧急度：${item.urgency}</span>
+      </div>
+      <div class="listed-row">${item.listed.map((name) => `<span>${name}</span>`).join("")}</div>
+      <ul>${item.signals.map((line) => `<li>${line}</li>`).join("")}</ul>
+      <div class="source-row">
+        ${item.sources.map((source) => `<a href="${source.url}" target="_blank" rel="noreferrer">${source.label}</a>`).join("")}
+      </div>
+    </article>
+  `).join("");
+
+  document.querySelectorAll(".opportunity-card").forEach((card) => {
+    card.addEventListener("click", () => {
+      selectedOpportunity = card.dataset.opportunity;
+      selectedAgencies = new Set(activeOpportunity().recommendedAgencyIds);
+      renderMarket();
+    });
+  });
+}
+
+function sharedTagScore(agency, opportunity) {
+  return opportunity.serviceNeeds.reduce((score, need) => {
+    return score + (agency.tags.some((tag) => tag.includes(need) || need.includes(tag)) ? 8 : 0);
+  }, 0);
+}
+
+function agencyScore(agency) {
+  const opportunity = activeOpportunity();
+  const fit = agency.industryFit[opportunity.industry] || 50;
+  const tagBonus = sharedTagScore(agency, opportunity);
+  const raw = agency.human * 0.22 + agency.ai * 0.2 + agency.spend * 0.18 + fit * 0.32 + opportunity.signal * 0.1 + tagBonus - agency.risk * 0.14;
+  return clamp(Math.round(raw), 42, 98);
 }
 
 function filteredAgencies() {
   const keyword = document.querySelector("#marketKeyword").value.trim();
   return agencies
-    .map((agency) => ({ ...agency, score: marketScore(agency) }))
+    .map((agency) => ({ ...agency, score: agencyScore(agency) }))
     .filter((agency) => {
       if (!keyword) return true;
       return `${agency.name}${agency.industry}${agency.tags.join("")}${agency.note}`.includes(keyword);
@@ -1489,60 +2182,118 @@ function scoreRow(label, value, cls = "") {
   `;
 }
 
-function renderMarket() {
-  const project = document.querySelector("#projectSelect").value;
+function selectedAgencyList() {
+  return agencies.filter((agency) => selectedAgencies.has(agency.id)).map((agency) => ({ ...agency, score: agencyScore(agency) }));
+}
+
+function projectOutcomeScore() {
+  const opportunity = activeOpportunity();
+  const selected = selectedAgencyList();
+  const avgAgencyScore = selected.length ? selected.reduce((sum, agency) => sum + agency.score, 0) / selected.length : 50;
+  const avgRisk = selected.length ? selected.reduce((sum, agency) => sum + agency.risk, 0) / selected.length : 45;
+  const mixBonus = Math.min(8, Math.max(0, selected.length - 1) * 4);
+  return clamp(Math.round(opportunity.signal * 0.38 + avgAgencyScore * 0.54 + mixBonus - avgRisk * 0.1), 45, 96);
+}
+
+function outcomeText(score) {
+  if (score >= 86) return "高概率成项，可进入专项推进";
+  if (score >= 76) return "中高概率，先做一周试点";
+  if (score >= 66) return "可小预算验证，需补关键资源";
+  return "暂不建议放大，先补数据和服务商能力";
+}
+
+function renderAgencyCards() {
   const list = filteredAgencies();
-  if (!list.find((agency) => agency.id === selectedAgency) && list[0]) selectedAgency = list[0].id;
-
-  document.querySelector("#marketSummary").textContent = projects[project].summary;
-  document.querySelector("#marketActions").innerHTML = projects[project].actions.map((line) => `<li>${line}</li>`).join("");
-
-  document.querySelector("#marketList").innerHTML = list.map((agency) => `
-    <article class="agency-card ${agency.id === selectedAgency ? "is-selected" : ""}" data-agency="${agency.id}">
-      <div class="agency-head">
-        <h4>${agency.name}</h4>
-        <span class="score-pill">${agency.score}分</span>
-      </div>
-      <div class="agency-meta">
-        ${agency.tags.slice(0, 2).map((tag) => `<span class="tag hot">${tag}</span>`).join("")}
-        ${agency.tags.slice(2).map((tag) => `<span class="tag">${tag}</span>`).join("")}
-      </div>
-      <div class="score-stack">
-        ${scoreRow("经验", agency.human, "human")}
-        ${scoreRow("AI诊断", agency.ai, "ai")}
-        ${scoreRow("消耗", agency.spend)}
-        ${scoreRow("风险", agency.risk, "risk")}
-      </div>
-      <p class="agency-note">${agency.note}</p>
-    </article>
-  `).join("");
+  document.querySelector("#marketList").innerHTML = list.map((agency) => {
+    const selected = selectedAgencies.has(agency.id);
+    return `
+      <article class="agency-card ${selected ? "is-selected" : ""}" data-agency="${agency.id}">
+        <div class="agency-head">
+          <h4>${agency.name}</h4>
+          <span class="score-pill">${agency.score}分</span>
+        </div>
+        <div class="agency-meta">
+          ${agency.tags.slice(0, 2).map((tag) => `<span class="tag hot">${tag}</span>`).join("")}
+          ${agency.tags.slice(2).map((tag) => `<span class="tag">${tag}</span>`).join("")}
+        </div>
+        <div class="score-stack">
+          ${scoreRow("经验", agency.human, "human")}
+          ${scoreRow("AI诊断", agency.ai, "ai")}
+          ${scoreRow("消耗", agency.spend)}
+          ${scoreRow("风险", agency.risk, "risk")}
+        </div>
+        <p class="agency-note">${agency.note}</p>
+        <button class="select-pill" type="button">${selected ? "已加入项目" : "加入项目"}</button>
+      </article>
+    `;
+  }).join("");
 
   document.querySelectorAll(".agency-card").forEach((card) => {
     card.addEventListener("click", () => {
-      selectedAgency = card.dataset.agency;
+      const id = card.dataset.agency;
+      if (selectedAgencies.has(id)) {
+        selectedAgencies.delete(id);
+      } else {
+        selectedAgencies.add(id);
+      }
       renderMarket();
     });
   });
+}
 
-  const top = list.slice(0, 3);
-  document.querySelector("#marketRecommendation").innerHTML = top.map((agency, index) => {
-    const role = index === 0 ? "主承接" : index === 1 ? "备选资源" : "专项补位";
-    const riskText = agency.risk >= 35 ? "资源排期或客户冲突需人工确认。" : "风险可控，重点确认预算和服务边界。";
-    return `
-      <div class="rec-card">
-        <div class="rec-top">
-          <strong>${index + 1}. ${agency.name}</strong>
-          <span>${agency.score}分 · ${role}</span>
-        </div>
-        <p>${agency.note}</p>
-        <ul>
-          <li>来源标签：${agency.tags.slice(0, 3).join(" / ")}</li>
-          <li>评分依据：经验${agency.human}、AI诊断${agency.ai}、实时消耗${agency.spend}</li>
-          <li>人工判断：${riskText}</li>
-        </ul>
+function renderProjectRecommendation() {
+  const opportunity = activeOpportunity();
+  const selected = selectedAgencyList();
+  const score = projectOutcomeScore();
+  const serviceNames = selected.length ? selected.map((agency) => agency.name).join(" + ") : "暂未选择服务商";
+  document.querySelector("#marketSummary").textContent = `当前选择：${industryNames[opportunity.industry]} / ${opportunity.title} × ${serviceNames}`;
+
+  document.querySelector("#marketRecommendation").innerHTML = `
+    <div class="project-score-card">
+      <div>
+        <span>AI项目有效性推演</span>
+        <strong>${score}</strong>
       </div>
-    `;
-  }).join("");
+      <p>${outcomeText(score)}</p>
+    </div>
+    <div class="rec-card">
+      <div class="rec-top">
+        <strong>机会判断</strong>
+        <span>${opportunity.route}</span>
+      </div>
+      <p>${opportunity.goal}</p>
+      <ul>
+        <li>行业信号：${opportunity.signals.join(" / ")}</li>
+        <li>上市/资本市场观察：${opportunity.listed.join(" / ")}</li>
+        <li>主要风险：${opportunity.risk}</li>
+      </ul>
+    </div>
+    <div class="rec-card">
+      <div class="rec-top">
+        <strong>服务商组合</strong>
+        <span>${selected.length}个已选</span>
+      </div>
+      ${selected.length ? `
+        <ul>${selected.map((agency) => `<li>${agency.name}：${agency.score}分，${agency.tags.slice(0, 3).join(" / ")}</li>`).join("")}</ul>
+      ` : "<p>先从左侧选择至少一个服务商，再生成项目推演。</p>"}
+    </div>
+  `;
+
+  const topSources = opportunity.sources.map((source) => `<a href="${source.url}" target="_blank" rel="noreferrer">${source.label}</a>`).join("、");
+  const selectedTags = selected.length ? selected.flatMap((agency) => agency.tags.slice(0, 2)).join(" / ") : "待选择";
+  document.querySelector("#marketActions").innerHTML = [
+    `公开信息源：${topSources}。`,
+    `内部经验标签：${selectedTags}。`,
+    `下一步验证：让已选服务商回填客户池、预算窗口、3天测试排期和素材/直播资源。`,
+    `人工判断：确认客户归属、代理投入意愿、返点收益和风险边界后，再进入正式推进。`
+  ].map((line) => `<li>${line}</li>`).join("");
+}
+
+function renderMarket() {
+  renderIndustryTabs();
+  renderOpportunities();
+  renderAgencyCards();
+  renderProjectRecommendation();
 }
 
 function renderReviewQueue(submitted = false) {
@@ -1579,8 +2330,11 @@ document.querySelectorAll(".segmented button").forEach((button) => {
   });
 });
 
-document.querySelector("#projectSelect").addEventListener("change", renderMarket);
 document.querySelector("#marketKeyword").addEventListener("input", renderMarket);
+
+document.querySelector("#submitProofBtn").addEventListener("click", () => {
+  renderReviewQueue(true);
+});
 
 document.querySelector("#primaryAction").addEventListener("click", () => {
   if (currentView === "experience") {
@@ -1601,7 +2355,9 @@ document.querySelector("#primaryAction").addEventListener("click", () => {
 
 document.querySelector("#resetBtn").addEventListener("click", () => {
   if (currentView === "market") {
-    document.querySelector("#projectSelect").value = "food";
+    selectedIndustry = "food";
+    selectedOpportunity = "food-k800-live";
+    selectedAgencies = new Set(["zhuoer", "xiaoniu"]);
     document.querySelector("#marketKeyword").value = "";
     currentSort = "fit";
     document.querySelectorAll(".segmented button").forEach((item) => item.classList.toggle("is-active", item.dataset.sort === "fit"));
